@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DILXZ ❤️ BIELL</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+}
+
+canvas{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+const particles = [];
+
+function createTextParticles() {
+
+    const temp = document.createElement("canvas");
+    const tctx = temp.getContext("2d");
+
+    temp.width = canvas.width;
+    temp.height = canvas.height;
+
+    tctx.fillStyle = "white";
+    tctx.textAlign = "center";
+
+    tctx.font = "bold 120px Arial";
+    tctx.fillText("DILXZ", canvas.width/2, canvas.height/2 - 80);
+
+    tctx.font = "bold 100px Arial";
+    tctx.fillText("❤️", canvas.width/2, canvas.height/2 + 20);
+
+    tctx.font = "bold 120px Arial";
+    tctx.fillText("BIELL", canvas.width/2, canvas.height/2 + 120);
+
+    const data = tctx.getImageData(
+        0,0,temp.width,temp.height
+    ).data;
+
+    for(let y=0; y<temp.height; y+=5){
+        for(let x=0; x<temp.width; x+=5){
+            const index = (y*temp.width+x)*4;
+
+            if(data[index+3] > 128){
+                particles.push({
+                    x: Math.random()*canvas.width,
+                    y: Math.random()*canvas.height,
+                    tx:x,
+                    ty:y,
+                    size:2,
+                    color:
+                    y < canvas.height/2
+                    ? "#00d4ff"
+                    : "#ff0077"
+                });
+            }
+        }
+    }
+}
+
+createTextParticles();
+
+function animate(){
+
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+
+        p.x += (p.tx - p.x)*0.05;
+        p.y += (p.ty - p.y)*0.05;
+
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
